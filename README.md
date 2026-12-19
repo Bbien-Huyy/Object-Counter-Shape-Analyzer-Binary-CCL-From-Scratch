@@ -12,6 +12,18 @@
 The object counting and shape analysis system was implemented 100% from scratch using pure Python and NumPy throughout the core src/ directory. This includes custom implementations of Otsu Thresholding, Binary Morphology, Two-Pass Connected Component Labeling (CCL) with Union-Find, BFS-based CCL, and a Moore-Neighbor Shape Analyzer — without relying on high-level image processing functions from OpenCV, SciPy, or scikit-image in the core implementation.
 
 ---
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="outputs/figures/pipeline_demo.gif" alt="Synthetic Pipeline Demo" /><br/>
+      <b>Synthetic Pipeline (6 Stages)</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="outputs/figures/pipeline_demo_coins.gif" alt="Coins Pipeline Demo" /><br/>
+      <b>Real Image Demo (<code>coins.png</code> — 24/24)</b>
+    </td>
+  </tr>
+</table>
 
 ## Visual Pipeline Demo
 
