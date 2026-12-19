@@ -1,1 +1,12 @@
 filename,group,difficulty,true_count,notes
+data/synthetic/synth_easy_01.png,synthetic,easy,6,Clean separated shapes (count=6)
+data/synthetic/synth_easy_02.png,synthetic,easy,8,Clean separated shapes (count=8)
+data/synthetic/synth_easy_03.png,synthetic,easy,10,Clean separated shapes (count=10)
+data/synthetic/synth_easy_04.png,synthetic,easy,12,Clean separated shapes (count=12)
+data/synthetic/synth_medium_01.png,synthetic,medium,8,Gaussian noise sigma=18
+data/synthetic/synth_medium_02.png,synthetic,medium,9,Salt & Pepper noise amount=0.02
+data/synthetic/synth_medium_03.png,synthetic,medium,10,Gaussian sigma=12 + Salt & Pepper amount=0.015
+data/synthetic/synth_hard_01.png,synthetic,hard,10,Varying object sizes + 25 small distracting specks
+data/synthetic/synth_hard_02.png,synthetic,hard,10,2 slightly touching circle pairs + 6 isolated shapes
+data/synthetic/synth_hard_03.png,synthetic,hard,11,Varying sizes + 20 specks + Gaussian noise sigma=15
+data/standard/coins.png,standard,medium,24,skimage.data.coins() standard benchmark image
