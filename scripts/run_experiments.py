@@ -590,7 +590,7 @@ def generate_fig6_benchmark_runtime(summary_df: pd.DataFrame) -> None:
     ax2.set_xticks(x)
     ax2.set_xticklabels(groups)
     ax2.set_ylabel("Mean Total Runtime (ms, log scale)")
-    ax2.set_ylim(min(cv_vals) * 0.4, max(bfs_vals) * 2.2)
+    ax2.set_ylim(min(cv_vals) * 0.4, max(bfs_vals) * 4.5)
     ax2.set_title("(b) Total Runtime Comparison (Log Scale)")
     ax2.grid(axis="y", which="both", linestyle="--", alpha=0.35)
     ax2.legend(loc="upper left", frameon=True, fontsize=8.5)
@@ -628,10 +628,10 @@ def generate_fig7_failure_cases() -> None:
     )
     axes[2].axis("off")
 
-    # Highlight merged components (area > 4500 or aspect_ratio > 1.75 in touching circle pairs).
+    # Highlight merged touching circle pairs (area > 4500 px).
     for obj in res["objects"]:
         x, y, w, h = obj["bbox"]
-        if obj["shape_label"] == "other" or obj["aspect_ratio"] > 1.7:
+        if obj["area"] > 4500:
             highlight = patches.Rectangle(
                 (x - 4, y - 4),
                 w + 8,
