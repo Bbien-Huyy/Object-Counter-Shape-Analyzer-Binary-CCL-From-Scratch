@@ -1,0 +1,12 @@
+filename,group,difficulty,true_count,scratch_no_morph_count,scratch_morph_8conn_count,scratch_morph_4conn_count,opencv_count,abs_error_scratch,abs_error_opencv,shape_breakdown
+data/synthetic/synth_easy_01.png,synthetic,easy,6,6,6,6,6,0,0,circle:2; square:2; rectangle:1; triangle:1
+data/synthetic/synth_easy_02.png,synthetic,easy,8,8,8,8,8,0,0,circle:2; square:2; rectangle:2; triangle:2
+data/synthetic/synth_easy_03.png,synthetic,easy,10,10,10,10,10,0,0,circle:3; square:3; rectangle:2; triangle:2
+data/synthetic/synth_easy_04.png,synthetic,easy,12,12,12,12,12,0,0,circle:3; square:3; rectangle:3; triangle:3
+data/synthetic/synth_medium_01.png,synthetic,medium,8,8,8,8,8,0,0,circle:2; square:2; rectangle:2; triangle:2
+data/synthetic/synth_medium_02.png,synthetic,medium,9,9,9,9,9,0,0,circle:3; square:2; rectangle:2; triangle:2
+data/synthetic/synth_medium_03.png,synthetic,medium,10,10,10,10,10,0,0,circle:3; square:3; rectangle:2; triangle:2
+data/synthetic/synth_hard_01.png,synthetic,hard,10,10,10,10,10,0,0,circle:3; square:3; rectangle:2; triangle:2
+data/synthetic/synth_hard_02.png,synthetic,hard,10,8,8,8,8,2,2,circle:2; square:2; rectangle:1; triangle:3
+data/synthetic/synth_hard_03.png,synthetic,hard,11,11,11,11,11,0,0,circle:3; square:3; rectangle:3; triangle:2
+data/standard/coins.png,standard,medium,24,26,24,24,24,0,0,circle:18; other:6
