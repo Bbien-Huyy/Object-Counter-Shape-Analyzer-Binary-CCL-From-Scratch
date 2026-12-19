@@ -6,26 +6,31 @@
 ![Shape Accuracy](https://img.shields.io/badge/Shape%20Accuracy-100%25%20(36%2F36)-success)
 ![Course](https://img.shields.io/badge/HCMUS-MTH10317-1B365D)
 
-> **Final Project for the Image Analysis and Processing Course (MTH10317)** — Faculty of Mathematics and Computer Science, University of Science, Vietnam National University, Ho Chi Minh City (VNU-HCM).  
+> **Final Project for Image Analysis and Processing (MTH10317)** — Faculty of Mathematics and Computer Science, University of Science, VNU-HCM.  
 > **Student:** Bien Nguyen Quang Huy (21110304) | **Supervisor:** Huynh Van Son
 
-The object counting and shape analysis system was implemented 100% from scratch using pure Python and NumPy throughout the core src/ directory. This includes custom implementations of Otsu Thresholding, Binary Morphology, Two-Pass Connected Component Labeling (CCL) with Union-Find, BFS-based CCL, and a Moore-Neighbor Shape Analyzer — without relying on high-level image processing functions from OpenCV, SciPy, or scikit-image in the core implementation.
+An end-to-end object counting and geometric shape analysis system implemented **100% from scratch** using pure Python and NumPy across all core modules in `src/`. Every algorithmic stage—ITU-R BT.601 grayscale conversion, Otsu thresholding, vectorized binary morphology, Two-Pass Connected-Component Labeling (CCL) with Union-Find, BFS CCL, and Moore-Neighbor shape analysis—is built without calling high-level image processing functions from OpenCV, SciPy, or scikit-image in the core pipeline.
 
 ---
+
+## Animated 6-Stage Pipeline Demo
+
 <table>
   <tr>
     <td align="center" width="50%">
       <img src="outputs/figures/pipeline_demo.gif" alt="Synthetic Pipeline Demo" /><br/>
-      <b>Synthetic Pipeline (6 Stages)</b>
+      <b>Synthetic Dataset (6-Stage Progression)</b>
     </td>
     <td align="center" width="50%">
       <img src="outputs/figures/pipeline_demo_coins.gif" alt="Coins Pipeline Demo" /><br/>
-      <b>Real Image Demo (<code>coins.png</code> — 24/24)</b>
+      <b>Standard Real Image (<code>coins.png</code> — 24/24 Detected)</b>
     </td>
   </tr>
 </table>
 
-## Visual Pipeline Demo
+---
+
+## Visual Pipeline Overview
 
 ### 1. Synthetic Dataset (512×512)
 ![Synthetic Pipeline](outputs/figures/fig1_pipeline_synthetic.png)
@@ -44,14 +49,14 @@ flowchart LR
     C --> D[Binary Morphology<br/>Opening + Closing]
     D --> E[CCL From Scratch<br/>Two-Pass + Union-Find]
     E --> F[Shape Analyzer<br/>Area · Perimeter · Circularity · Extent]
-    F --> G[Count & Annotated Output]
+    F --> G[Object Count & Annotated Output]
 ```
 
 ---
 
 ## Experimental Results
 
-### Quantitative Benchmark (Scratch vs. OpenCV)
+### Quantitative Benchmark (From-Scratch vs. OpenCV)
 
 | Dataset Group | Images | Exact Match Rate | MAE (Scratch) | MAE (OpenCV) | Scratch Two-Pass (ms) | Scratch BFS (ms) | OpenCV (ms) | Speedup (CV/Scratch) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -65,27 +70,27 @@ flowchart LR
   <tr>
     <td align="center" width="50%">
       <img src="outputs/figures/fig3_morphology_ablation.png" alt="Morphology Ablation" /><br/>
-      <b>Morphology Ablation:</b> Khử nhiễu trên ảnh nhiễu & <code>coins.png</code> (26 → 24)
+      <b>Morphology Ablation:</b> Salt-and-pepper noise removal &amp; <code>coins.png</code> count refinement (26 → 24)
     </td>
     <td align="center" width="50%">
       <img src="outputs/figures/fig5_shape_feature_space.png" alt="Shape Feature Space" /><br/>
-      <b>Shape Feature Space:</b> Phân tách 100% (36/36) theo <i>Circularity</i> & <i>Extent</i>
+      <b>Shape Feature Space:</b> 100% (36/36) cluster separation using <i>Circularity</i> &amp; <i>Extent</i>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="outputs/figures/fig6_benchmark_runtime.png" alt="Runtime Benchmark" /><br/>
-      <b>Runtime Breakdown:</b> CCL Two-Pass chiếm 81.5% thời gian, nhanh hơn BFS 1.75×
+      <b>Runtime Breakdown:</b> Two-Pass CCL accounts for 81.5% of total runtime and runs 1.75× faster than BFS
     </td>
     <td align="center" width="50%">
       <img src="outputs/figures/fig7_failure_cases.png" alt="Failure Cases" /><br/>
-      <b>Error Analysis:</b> Ca lỗi vật thể dính nhau trên <code>synth_hard_02.png</code> (8/10)
+      <b>Error Analysis:</b> Under-counting on touching objects in <code>synth_hard_02.png</code> (8/10 detected)
     </td>
   </tr>
 </table>
 
 <details>
-<summary><b>Xem thêm: Minh họa 4-Connectivity vs. 8-Connectivity trên lưới 8×8</b></summary>
+<summary><b>Click to expand: 4-Connectivity vs. 8-Connectivity CCL Walkthrough (8×8 Binary Grid)</b></summary>
 <br/>
 <p align="center">
   <img src="outputs/figures/fig4_connectivity_4_vs_8.png" alt="4 vs 8 Connectivity" width="85%" />
@@ -98,8 +103,8 @@ flowchart LR
 
 ```bash
 # 1. Clone repository
-git clone [https://github.com/Bbien-Huyy/Object-Counter-Shape-Analyzer-Binary-CCL-From-Scratch-.git](https://github.com/Bbien-Huyy/Object-Counter-Shape-Analyzer-Binary-CCL-From-Scratch-.git)
-cd Object-Counter-Shape-Analyzer-Binary-CCL-From-Scratch-
+git clone [https://github.com/Bbien-Huyy/Object-Counter-Shape-Analyzer-Binary-CCL-From-Scratch.git](https://github.com/Bbien-Huyy/Object-Counter-Shape-Analyzer-Binary-CCL-From-Scratch.git)
+cd Object-Counter-Shape-Analyzer-Binary-CCL-From-Scratch
 
 # 2. Setup virtual environment
 python3 -m venv .venv
@@ -125,7 +130,7 @@ python scripts/run_experiments.py
 │   ├── shape_analyzer.py        # Moore-Neighbor perimeter & rule-based classifier
 │   ├── pipeline.py              # End-to-end 6-stage pipeline with stage timers
 │   └── benchmark.py             # OpenCV comparison baseline
-├── scripts/                     # Synthetic generator, experiment runner & report builder
-├── tests/                       # 70 unit tests (OpenCV cross-checks + AST guards)
-└── outputs/                     # Exported CSV tables & 300 DPI figures
+├── scripts/                     # Synthetic generator, experiment runner, GIF & report builders
+├── tests/                       # 70 unit tests (OpenCV cross-checks + AST import guards)
+└── outputs/                     # Exported CSV tables, 300 DPI figures & demo GIFs
 ```
