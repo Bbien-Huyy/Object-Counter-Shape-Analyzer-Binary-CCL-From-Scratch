@@ -212,7 +212,8 @@ def _create_touching_pairs_image(
     total_objects = 0
 
     # Place touching pairs (2 circles barely touching / overlapping by ~2 px)
-    for _ in range(num_pairs):
+    for pair_idx in range(1, num_pairs + 1):
+        placed = False
         for _attempt in range(300):
             r1 = int(rng.integers(22, 34))
             r2 = int(rng.integers(22, 34))
@@ -236,11 +237,18 @@ def _create_touching_pairs_image(
             canvas_mask[pair_mask > 0] = 255
             occupied = np.maximum(occupied, cv2.dilate(pair_mask, gap_kernel))
             total_objects += 2
+            placed = True
             break
+
+        if not placed:
+            raise RuntimeError(
+                f"Failed to place touching pair {pair_idx}/{num_pairs} without overlap."
+            )
 
     # Place isolated shapes in remaining space
     for idx in range(num_isolated):
         shape_type = SHAPE_TYPES[idx % len(SHAPE_TYPES)]
+        placed = False
         for _attempt in range(300):
             cx = int(rng.integers(55, IMAGE_SIZE - 55))
             cy = int(rng.integers(55, IMAGE_SIZE - 55))
@@ -253,7 +261,13 @@ def _create_touching_pairs_image(
             canvas_mask[obj_mask > 0] = 255
             occupied = np.maximum(occupied, cv2.dilate(obj_mask, gap_kernel))
             total_objects += 1
+            placed = True
             break
+
+        if not placed:
+            raise RuntimeError(
+                f"Failed to place isolated object {idx + 1}/{num_isolated} without overlap."
+            )
 
     return canvas_mask, total_objects
 

@@ -216,6 +216,8 @@ def run_dataset_experiments(
 
     dataset_df = pd.DataFrame(dataset_rows)
     timing_df = pd.DataFrame(timing_rows)
+    if timing_df.empty:
+        return dataset_df, pd.DataFrame()
 
     summary_rows: list[dict[str, Any]] = []
     groups = list(dict.fromkeys(timing_df["group"].tolist())) + ["overall"]
@@ -268,6 +270,28 @@ def run_shape_accuracy_experiment(metadata_path: Path) -> pd.DataFrame:
             gt_label = str(gt["shape_type"])
 
             candidates = [obj for obj in objects if obj["id"] not in used_ids]
+            if not candidates:
+                rows.append(
+                    {
+                        "filename": str(rel_path),
+                        "object_id": int(gt["object_id"]),
+                        "true_shape_label": gt_label,
+                        "pred_shape_label": "missing",
+                        "correct": False,
+                        "true_area": gt_area,
+                        "pred_area": 0,
+                        "area_error_pct": 100.0,
+                        "true_cx": round(gt_cx, 2),
+                        "true_cy": round(gt_cy, 2),
+                        "pred_cx": float("nan"),
+                        "pred_cy": float("nan"),
+                        "centroid_error_px": float("nan"),
+                        "circularity": 0.0,
+                        "extent": 0.0,
+                        "aspect_ratio": 0.0,
+                    }
+                )
+                continue
             matched = min(
                 candidates,
                 key=lambda o: (o["centroid"][0] - gt_cx) ** 2 + (o["centroid"][1] - gt_cy) ** 2,
@@ -513,8 +537,8 @@ def generate_fig5_shape_feature_space(shape_df: pd.DataFrame) -> None:
             zorder=3,
         )
 
-    ax.axvline(0.80, color="#546E7A", linestyle="--", linewidth=1.1, label="Circularity = 0.80")
-    ax.axhline(0.72, color="#78909C", linestyle=":", linewidth=1.2, label="Extent = 0.72")
+    ax.axvline(0.78, color="#546E7A", linestyle="--", linewidth=1.1, label="Circularity = 0.78")
+    ax.axhline(0.70, color="#78909C", linestyle=":", linewidth=1.2, label="Extent = 0.70")
 
     ax.set_xlabel("Circularity ($4\\pi A / P^2$)")
     ax.set_ylabel("Extent ($A / (w \\times h)$)")
