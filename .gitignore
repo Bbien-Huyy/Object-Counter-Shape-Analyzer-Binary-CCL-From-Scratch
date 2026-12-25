@@ -16,6 +16,5 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Generated Word reports & builder script
-outputs/*.docx
+# Word reports & builder script
 scripts/build_report.py
