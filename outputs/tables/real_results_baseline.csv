@@ -1,0 +1,16 @@
+filename,difficulty,true_count,predicted_count,error,abs_error,relative_error_pct,runtime_ms
+data/real/E1.jpg,hard,4,19,15,15,375.0,1188.04
+data/real/E2.jpg,hard,13,27,14,14,107.69,710.49
+data/real/E3.jpg,medium,5,26,21,21,420.0,67.9
+data/real/E4.jpg,hard,14,40,26,26,185.71,1001.47
+data/real/E5.jpg,medium,20,28,8,8,40.0,43.66
+data/real/E6.jpg,hard,6,21,15,15,250.0,1223.38
+data/real/E7.jpg,hard,3,4,1,1,33.33,1119.79
+data/real/E8.jpg,hard,3,55,52,52,1733.33,1682.76
+data/real/E9.jpg,medium,2,12,10,10,500.0,47.49
+data/real/E10.jpg,hard,3,18,15,15,500.0,2059.76
+data/real/E11.jpg,hard,14,31,17,17,121.43,1195.2
+data/real/E12.jpg,medium,13,14,1,1,7.69,42.03
+data/real/E13.jpg,easy,1,6,5,5,500.0,9.21
+data/real/E14.jpg,hard,6,3,-3,3,50.0,63.75
+data/real/E15.jpg,hard,6,20,14,14,233.33,61.1

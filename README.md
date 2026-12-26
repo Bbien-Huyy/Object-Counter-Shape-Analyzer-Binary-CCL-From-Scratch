@@ -99,6 +99,122 @@ flowchart LR
 
 ---
 
+
+## Real-World Dataset Evaluation
+
+### Dataset Description
+
+The real-world dataset contains 15 manually annotated images
+(E1–E15), stored in `data/real/`. Ground-truth object counts
+and difficulty levels are recorded in `data/ground_truth.csv`.
+
+| Difficulty | Images | Characteristics |
+| :--- | :---: | :--- |
+| Easy | 1 | Uniform background and isolated object |
+| Medium | 4 | Different object sizes, intensities and shapes |
+| Hard | 10 | Shadows, low contrast, touching or overlapping objects |
+| **Total** | **15** | **Real-world images** |
+
+### Experimental Methodology
+
+All experiments use the existing from-scratch pipeline with
+Otsu thresholding, elliptical morphological operations,
+8-connectivity and Two-Pass CCL.
+
+Two configurations are evaluated:
+
+| Parameter | Baseline | Tuned |
+| :--- | :---: | :---: |
+| Minimum component area | 20 | 1000 |
+| Morphology kernel | 3×3 | 11×11 |
+| Connectivity | 8 | 8 |
+| CCL method | Two-Pass | Two-Pass |
+
+### Quantitative Results
+
+| Metric | Baseline | Tuned |
+| :--- | :---: | :---: |
+| MAE | 14.4667 | **1.2667** |
+| RMSE | 18.9332 | **2.0166** |
+| Exact Count Accuracy | 0.00% | **46.67%** |
+| Correctly counted images | 0/15 | **7/15** |
+| Mean runtime (ms) | 701.07 | 717.02 |
+
+Parameter tuning reduces MAE by approximately 91.24%
+and RMSE by 89.35%, with a measured runtime increase
+of approximately 2.28%.
+
+![Real Dataset Evaluation](outputs/figures/fig_real_eval.png)
+
+![Baseline vs Tuned](outputs/figures/fig_real_comparison.png)
+
+### Parameter Sensitivity Analysis
+
+The minimum component area is evaluated at
+20, 50, 100, 200, 500 and 1000 pixels.
+
+Morphological kernel sizes of 3, 5, 7, 9 and 11
+are evaluated with the minimum component area fixed at 1000.
+
+![Minimum Area Experiment](outputs/figures/fig_real_min_area.png)
+
+![Morphology Experiment](outputs/figures/fig_real_morphology.png)
+
+The 7×7 kernel achieves the lowest MAE and RMSE,
+while the 11×11 kernel achieves the highest exact count
+accuracy among the tested configurations.
+
+### Performance by Difficulty
+
+| Difficulty | Images | Baseline Accuracy | Tuned Accuracy |
+| :--- | :---: | :---: | :---: |
+| Easy | 1 | 0% | 100% |
+| Medium | 4 | 0% | 25% |
+| Hard | 10 | 0% | 50% |
+
+### Representative Visual Results
+
+**Easy Case**
+
+![Easy Case](outputs/figures/fig_real_easy.png)
+
+**Medium Case**
+
+![Medium Case](outputs/figures/fig_real_medium.png)
+
+**Hard Case**
+
+![Hard Case](outputs/figures/fig_real_hard.png)
+
+### Limitations and Error Analysis
+
+- Global Otsu thresholding is sensitive to uneven illumination,
+  shadows and low-contrast backgrounds.
+- Touching or overlapping objects may be merged into a single
+  connected component.
+- Small components may be removed by a fixed minimum area.
+- Large morphological kernels may remove small objects or merge
+  nearby objects.
+- The difficulty groups are imbalanced, with only one easy image.
+- Parameters were selected and evaluated on the same 15 images.
+  Therefore, the tuned results represent in-dataset experimental
+  performance rather than independent generalization accuracy.
+
+### Reproduce Real-World Experiments
+
+Run from the project root:
+
+```bash
+python -m scripts.evaluate_real
+```
+
+The script generates seven CSV tables in `outputs/tables/`
+and seven figures in `outputs/figures/`, including baseline
+results, tuned results, parameter sensitivity experiments
+and representative visual comparisons.
+
+---
+
 ## Quick Start
 
 ```bash

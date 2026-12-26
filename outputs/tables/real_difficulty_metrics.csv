@@ -1,0 +1,7 @@
+configuration,difficulty,total_images,mae,rmse,accuracy_pct,mean_runtime_ms
+baseline,easy,1,5.0,5.0,0.0,9.21
+baseline,medium,4,10.0,12.3085,0.0,50.27
+baseline,hard,10,17.2,21.7853,0.0,1030.57
+tuned,easy,1,0.0,0.0,100.0,8.91
+tuned,medium,4,2.25,2.958,25.0,52.6
+tuned,hard,10,1.0,1.6125,50.0,1053.6
