@@ -13,15 +13,15 @@ data/standard/coins.png,standard,medium,24,skimage.data.coins() standard benchma
 data/real/E1.jpg,real,hard,4,Mixed objects with strong shadows and low contrast
 data/real/E2.jpg,real,hard,13,Mixed objects with strong shadows and touching objects
 data/real/E3.jpg,real,medium,5,Separated coins with different intensities on white background
-data/real/E4.jpg,real,hard,14,Mixed nuts and objects with varying sizes and shadows
-data/real/E5.jpg,real,medium,20,Separated coins with different shapes sizes and holes
-data/real/E6.jpg,real,hard,6,Mixed geometric objects with strong directional shadows
-data/real/E7.jpg,real,hard,3,Separated objects with strong directional shadows
+data/real/E4.jpg,real,medium,14,Mixed nuts and objects with varying sizes and shadows
+data/real/E5.jpg,real,easy,1,Single pink object on white background with shadows
+data/real/E6.jpg,real,medium,6,Mixed geometric objects with strong directional shadows
+data/real/E7.jpg,real,medium,3,Separated objects with strong directional shadows
 data/real/E8.jpg,real,hard,3,Partially overlapping objects under low illumination
 data/real/E9.jpg,real,medium,2,Reflective coins on textured dark background
 data/real/E10.jpg,real,hard,3,Mixed objects with shadows and partial overlap
 data/real/E11.jpg,real,hard,14,Nuts of different sizes with shadows and touching objects
-data/real/E12.jpg,real,medium,13,Separated ancient coins with square holes on dark background
+data/real/E12.jpg,real,easy,1,Single blue bottle cap on white background
 data/real/E13.jpg,real,easy,1,Single coin on uniform white background
-data/real/E14.jpg,real,hard,6,Overlapping ancient coins at different angles
-data/real/E15.jpg,real,hard,6,Ancient coins with holes on textured background and watermarks
+data/real/E14.jpg,real,easy,2,Two separated objects on white background
+data/real/E15.jpg,real,medium,3,Three separated objects with varying shapes and shadows

@@ -204,7 +204,7 @@ def save_visual_comparison(
 
     path = FIGURES_DIR / f"fig_real_{difficulty}.png"
 
-    fig.savefig(path, dpi=300, bbox_inches="tight")
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
     print("Visualization saved:", path)

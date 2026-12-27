@@ -110,9 +110,9 @@ and difficulty levels are recorded in `data/ground_truth.csv`.
 
 | Difficulty | Images | Characteristics |
 | :--- | :---: | :--- |
-| Easy | 1 | Uniform background and isolated object |
-| Medium | 4 | Different object sizes, intensities and shapes |
-| Hard | 10 | Shadows, low contrast, touching or overlapping objects |
+| Easy | 4 | Isolated objects on simple backgrounds |
+| Medium | 6 | Variations in object sizes, shapes, shadows and intensities |
+| Hard | 5 | Strong shadows, low contrast, touching or overlapping objects |
 | **Total** | **15** | **Real-world images** |
 
 ### Experimental Methodology
@@ -120,8 +120,6 @@ and difficulty levels are recorded in `data/ground_truth.csv`.
 All experiments use the existing from-scratch pipeline with
 Otsu thresholding, elliptical morphological operations,
 8-connectivity and Two-Pass CCL.
-
-Two configurations are evaluated:
 
 | Parameter | Baseline | Tuned |
 | :--- | :---: | :---: |
@@ -134,15 +132,15 @@ Two configurations are evaluated:
 
 | Metric | Baseline | Tuned |
 | :--- | :---: | :---: |
-| MAE | 14.4667 | **1.2667** |
-| RMSE | 18.9332 | **2.0166** |
-| Exact Count Accuracy | 0.00% | **46.67%** |
-| Correctly counted images | 0/15 | **7/15** |
-| Mean runtime (ms) | 701.07 | 717.02 |
+| MAE | 32.0000 | **1.0000** |
+| RMSE | 55.8725 | **1.9494** |
+| Exact Count Accuracy | 0.00% | **60.00%** |
+| Correctly counted images | 0/15 | **9/15** |
+| Mean runtime (ms) | 820.73 | 848.13 |
 
-Parameter tuning reduces MAE by approximately 91.24%
-and RMSE by 89.35%, with a measured runtime increase
-of approximately 2.28%.
+Parameter tuning reduces MAE by approximately 96.88%
+and RMSE by 96.51%, with a measured runtime increase
+of approximately 3.34%.
 
 ![Real Dataset Evaluation](outputs/figures/fig_real_eval.png)
 
@@ -160,17 +158,32 @@ are evaluated with the minimum component area fixed at 1000.
 
 ![Morphology Experiment](outputs/figures/fig_real_morphology.png)
 
-The 7×7 kernel achieves the lowest MAE and RMSE,
-while the 11×11 kernel achieves the highest exact count
-accuracy among the tested configurations.
+| Kernel Size | MAE | RMSE | Exact Count Accuracy |
+| :---: | :---: | :---: | :---: |
+| 3×3 | 0.93 | 1.63 | 46.67% |
+| 5×5 | 1.00 | 1.65 | 46.67% |
+| 7×7 | 0.80 | 1.10 | 40.00% |
+| 9×9 | 0.80 | 1.10 | 40.00% |
+| 11×11 | 1.00 | 1.95 | **60.00%** |
+
+The 7×7 and 9×9 kernels achieve the lowest MAE and RMSE.
+The 11×11 kernel achieves the highest exact count accuracy
+among the tested configurations and is selected because
+exact object counting is the primary evaluation objective.
 
 ### Performance by Difficulty
 
-| Difficulty | Images | Baseline Accuracy | Tuned Accuracy |
-| :--- | :---: | :---: | :---: |
-| Easy | 1 | 0% | 100% |
-| Medium | 4 | 0% | 25% |
-| Hard | 10 | 0% | 50% |
+| Difficulty | Images | Baseline Accuracy | Tuned Accuracy | Tuned MAE | Tuned RMSE |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Easy | 4 | 0% | 75.00% | 1.25 | 2.5000 |
+| Medium | 6 | 0% | 33.33% | 1.50 | 2.2730 |
+| Hard | 5 | 0% | 80.00% | 0.20 | 0.4472 |
+
+The revised dataset provides a more balanced distribution
+across the three difficulty levels. The higher accuracy
+observed in the hard group reflects the characteristics
+of these specific samples and should not be interpreted
+as evidence that hard images are generally easier to process.
 
 ### Representative Visual Results
 
@@ -186,6 +199,9 @@ accuracy among the tested configurations.
 
 ![Hard Case](outputs/figures/fig_real_hard.png)
 
+Representative visual comparisons are exported at 150 DPI
+to reduce repository size while maintaining readability.
+
 ### Limitations and Error Analysis
 
 - Global Otsu thresholding is sensitive to uneven illumination,
@@ -195,7 +211,12 @@ accuracy among the tested configurations.
 - Small components may be removed by a fixed minimum area.
 - Large morphological kernels may remove small objects or merge
   nearby objects.
-- The difficulty groups are imbalanced, with only one easy image.
+- E5 contains one target object but produces six detections.
+- E15 contains three target objects but produces eight detections.
+- Shadows and fragmented foreground regions are possible causes
+  of over-counting in these cases.
+- Although the difficulty distribution is more balanced,
+  the dataset remains small, with only 15 images.
 - Parameters were selected and evaluated on the same 15 images.
   Therefore, the tuned results represent in-dataset experimental
   performance rather than independent generalization accuracy.
