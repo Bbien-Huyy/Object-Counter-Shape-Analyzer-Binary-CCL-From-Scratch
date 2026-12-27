@@ -1,0 +1,3 @@
+configuration,min_area,kernel_size,total_images,mae,rmse,accuracy_pct,mean_runtime_ms
+baseline,20,3,15,32.0,55.8725,0.0,820.73
+tuned,1000,11,15,1.0,1.9494,60.0,848.13
